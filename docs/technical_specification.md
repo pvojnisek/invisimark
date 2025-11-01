@@ -280,7 +280,7 @@ Return ownership string
 **QR Size Constraint:**
 - QR dimensions should be ≤ 1/8 of image dimensions
 - For 12MP image (4000×3000): Max QR ≈ 500×500 pixels
-- Typical QR for "Owner: Peter | Date: 2024-11-01" ≈ 200×200
+- Typical QR for "Owner: John Doe | Date: 2025-11-01" ≈ 200×200
 
 ---
 

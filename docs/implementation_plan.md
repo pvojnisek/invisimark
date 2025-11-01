@@ -408,7 +408,7 @@ This document outlines the detailed implementation strategy for building the com
   ```bash
   python watermark_cli.py embed \
       --input image.jpg \
-      --qr-data "Owner: Peter | Date: 2024-11-01" \
+      --qr-data "Owner: John Doe | Date: 2025-11-01" \
       --output watermarked.jpg \
       --metadata watermarked_meta.json
   ```
@@ -450,7 +450,7 @@ This document outlines the detailed implementation strategy for building the com
   python watermark_cli.py batch \
       --input-dir ./images/ \
       --output-dir ./watermarked/ \
-      --qr-template "Owner: Peter | File: {filename}"
+      --qr-template "Owner: John Doe | File: {filename}"
   ```
   - Process all images in directory
   - Use template for QR data (with filename substitution)

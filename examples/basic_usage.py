@@ -31,7 +31,7 @@ print()
 # Step 2: Generate QR code with your data
 print("Step 2: Generating QR code...")
 qr_handler = QRHandler()
-qr_data = "Owner: Peter | Copyright 2024"
+qr_data = "Owner: John Doe | Copyright 2024"
 qr_code = qr_handler.generate_qr(
     qr_data,
     box_size=3,  # Smaller box_size = smaller QR (must fit in 191x191)

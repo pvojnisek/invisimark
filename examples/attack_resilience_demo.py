@@ -37,7 +37,7 @@ host_image_rgb = cv2.cvtColor(host_image, cv2.COLOR_BGR2RGB)
 original_kp, original_desc = aligner.extract_keypoints(host_image_rgb)
 
 # Embed watermark
-qr_data = "InvisiMark Resilience Test | Owner: Peter"
+qr_data = "InvisiMark Resilience Test | Owner: John Doe"
 qr_code = qr_handler.generate_qr(qr_data, box_size=3, border=2)
 watermarked, metadata = watermarker.embed(host_image_rgb, qr_code)
 

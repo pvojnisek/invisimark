@@ -407,7 +407,7 @@ if __name__ == "__main__":
 
     # Generate QR code
     qr_handler = QRHandler()
-    qr_data = "Owner: Peter | Date: 2024-11-01 | Test: Basic"
+    qr_data = "Owner: John Doe | Date: 2025-11-01 | Test: Basic"
     qr_code = qr_handler.generate_qr(qr_data)
     print(f"QR code shape: {qr_code.shape}")
 

@@ -32,7 +32,7 @@ print(f"Original image: {host_image_rgb.shape[1]}x{host_image_rgb.shape[0]} pixe
 print()
 
 # Generate QR and embed
-qr_data = "Protected by InvisiMark | Owner: Peter"
+qr_data = "Protected by InvisiMark | Owner: John Doe"
 qr_code = qr_handler.generate_qr(qr_data, box_size=3, border=2)
 watermarked, metadata = watermarker.embed(host_image_rgb, qr_code)
 

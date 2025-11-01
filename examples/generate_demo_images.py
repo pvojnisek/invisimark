@@ -29,7 +29,7 @@ print(f"✓ Loaded test image: {host_image_rgb.shape}")
 
 # Generate QR code
 qr_handler = QRHandler()
-qr_data = "Owner: Peter | Protected by InvisiMark"
+qr_data = "Owner: John Doe | Protected by InvisiMark"
 qr_code = qr_handler.generate_qr(qr_data, box_size=3, border=2)
 print(f"✓ Generated QR code: {qr_code.shape}")
 

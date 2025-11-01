@@ -63,7 +63,7 @@ qr_handler = QRHandler()
 watermarker = DWTDCTWatermarker()
 
 # Generate QR code
-qr_code = qr_handler.generate_qr("Owner: Peter | Copyright 2024", box_size=3)
+qr_code = qr_handler.generate_qr("Owner: John Doe | Copyright 2025", box_size=3)
 
 # Embed watermark
 watermarked_image, metadata = watermarker.embed(original_image, qr_code)
@@ -81,7 +81,7 @@ decoded_data = qr_handler.decode_qr(extracted_qr)
 uv run watermark_cli.py embed \
   -i photo.jpg \
   -o watermarked.jpg \
-  -m "Copyright © 2024 John Doe"
+  -m "Copyright © 2025 John Doe"
 
 # Batch watermark multiple images
 uv run watermark_cli.py batch \
@@ -159,7 +159,7 @@ qr_handler = QRHandler()
 
 # Generate QR that fits within capacity
 qr_code = qr_handler.generate_qr(
-    "Owner: Peter | Date: 2024",
+    "Owner: John Doe | Date: 2025",
     box_size=3,    # Smaller box_size = smaller QR
     version=1      # Lower version = smaller QR
 )
@@ -295,9 +295,81 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- Inspired by research in robust watermarking and steganography
-- Built with DWT-DCT-SIFT hybrid approach for optimal robustness
-- Thanks to the open-source community for excellent libraries
+### Core Research Papers
+
+**Primary Algorithm Foundation:**
+- **Chow, Y., Susilo, W., Tonien, J., Zong, W. (2017)** - ["A QR Code Watermarking Approach Based on the DWT-DCT Technique"](https://link.springer.com/chapter/10.1007/978-3-319-60055-0_5) - ACISP 2017
+  - *Contribution*: Core DWT-DCT hybrid approach for QR codes with error correction
+
+- ["A Hybrid Robust Image Watermarking Method Based on DWT-DCT and SIFT for Copyright Protection"](https://www.mdpi.com/2076-3417/11/22/10816) (2021) - MDPI Applied Sciences
+  - *Contribution*: SIFT integration for geometric attack resistance (rotation, scaling)
+
+**Supporting Research:**
+- ["Digital watermarking with improved SMS applied for QR code"](https://www.sciencedirect.com/science/article/pii/S1568494619307240) (2020) - Applied Soft Computing - DWT-SVD optimization
+- ["Robust and Secured Image Watermarking using DWT and Encryption with QR Codes"](https://ieeexplore.ieee.org/document/7023259) (2014) - IEEE
+- ["Image Robust Watermarking Method Based on DWT-SVD Transform and Chaotic Map"](https://www.mdpi.com/2079-9292/13/7/1355) (Wu, 2024) - MDPI Electronics
+- ["Resampling-Detection-Network-Based Robust Image Watermarking against Scaling and Cutting"](https://www.mdpi.com/1424-8220/23/14/6324) (2023) - MDPI Sensors
+
+### Python Libraries
+
+**Evaluated for Implementation:**
+1. [**blind-watermark**](https://github.com/guofei9987/blind_watermark) (guofei9987) - DWT-DCT-SVD implementation
+   - Selected as best available package
+   - 6,136 GitHub stars
+
+2. [**invisible-watermark**](https://github.com/ShieldMnt/invisible-watermark) (ShieldMnt/Stability AI) - DWT-DCT variants
+   - Rejected: Not robust to resize attacks
+
+3. [**invisible-qr-watermark**](https://github.com/SerhiiStets/invisible-qr-watermark) (SerhiiStets) - QR-specific watermarking
+   - Evaluated but too basic
+
+**Dependencies Used:**
+- [OpenCV](https://github.com/opencv/opencv-python) (SIFT, DCT operations)
+- [PyWavelets](https://github.com/PyWavelets/pywt) (DWT implementation)
+- [python-qrcode](https://github.com/lincolnloop/python-qrcode) (QR generation)
+- [pyzbar](https://github.com/NaturalHistoryMuseum/pyzbar) (QR decoding)
+- [scikit-image](https://github.com/scikit-image/scikit-image) (PSNR/SSIM metrics)
+
+### GitHub Projects Referenced
+
+**Implementation Examples:**
+- [diptamath/Invisible-Image-watermarking](https://github.com/diptamath/Invisible-Image-watermarking) - LSB QR watermarking approach
+- [diptamath/DWT-DCT-Digital-Image-Watermarking](https://github.com/diptamath/DWT-DCT-Digital-Image-Watermarking) - Hybrid algorithm examples
+- [hieunguyen1053/digital-watermarking](https://github.com/hieunguyen1053/digital-watermarking) - DCT/DWT comparison
+- [CheriWen/Pic_Embedded_QR](https://github.com/CheriWen/Pic_Embedded_QR) - OpenCV-based QR steganography
+
+**Advanced Reference:**
+- [facebookresearch/ssl_watermarking](https://github.com/facebookresearch/ssl_watermarking) - Deep learning approach (evaluated but not used)
+
+### Key Technical Concepts
+
+**From Research:**
+- Mid-frequency DCT coefficient embedding (positions 15-25 in zig-zag)
+- SIFT keypoint matching with RANSAC for geometric correction
+- QR code error correction levels (30% with 'H' level)
+- Multi-level DWT decomposition (LL sub-band selection)
+- Instagram/Facebook compression pipelines (JPEG Q=75/70)
+
+**Attack Resistance Strategies:**
+- DWT for resize resistance (from multiple papers)
+- DCT for JPEG compression resistance
+- SIFT for rotation/scaling correction
+- QR error correction as final layer
+
+### Configuration Sources
+
+**Parameter Selection Based On:**
+- Academic benchmarks: PSNR > 40 dB, SSIM > 0.95
+- Social media specs: Instagram (1080x1350, Q=75), Facebook (720px, Q=70)
+- DWT wavelets comparison studies (Haar selected for JPEG robustness)
+- SIFT matching thresholds from OpenCV documentation
+
+### Testing Methodology
+
+**Inspired By:**
+- ["WAVES: Benchmarking the Robustness of Image Watermarks"](https://arxiv.org/abs/2401.08573) (2024) - arXiv
+- Attack taxonomies from multiple watermarking surveys
+- Social media processing pipelines from industry analysis
 
 ## 📧 Contact
 

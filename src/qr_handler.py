@@ -184,7 +184,7 @@ class QRHandler:
 if __name__ == "__main__":
     # Quick test
     handler = QRHandler()
-    data = "Owner: Peter | Date: 2024-11-01"
+    data = "Owner: John Doe | Date: 2025-11-01"
     qr = handler.generate_qr(data, "test_qr.png")
     print(f"QR generated: {qr.shape}")
     decoded = handler.decode_qr(qr)
