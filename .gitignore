@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Claude Code
+.claude/
+CLAUDE_CODE_*.md
+
+# Project specific - Data directories
+data/input_images/*
+!data/input_images/.gitkeep
+data/watermarked/*
+!data/watermarked/.gitkeep
+data/attacked/*
+!data/attacked/.gitkeep
+data/output/*
+!data/output/.gitkeep
+data/qr_codes/*
+!data/qr_codes/.gitkeep
+results/reports/*
+!results/reports/.gitkeep
+results/visualizations/*
+!results/visualizations/.gitkeep
+
+# Test reports
+docs/AGENT_3_TEST_REPORT.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
